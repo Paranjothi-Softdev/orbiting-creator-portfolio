@@ -1,4 +1,4 @@
-import portrait from "@/assets/paranjothi-portrait.png.asset.json";
+import portrait from "@/assets/Gemini_Generated_Image_wgmr6wgmr6wgmr6w.png";
 // Edit everything about the portfolio here — components read only from this file.
 export const profile = {
   name: "Paranjothi",
@@ -11,8 +11,7 @@ export const profile = {
   interests: ["Full Stack Development", "Frontend Engineering", "Creative Web Development", "Artificial Intelligence"],
   email: "paranjothi.career@gmail.com",
   // Put your PDF at public/resume.pdf and set this to "/resume.pdf".
-  // Set to your photo URL to show it on the homepage.
-  photoUrl: portrait.url as string | null,
+  photoUrl: portrait,
   resumeUrl: null as string | null,
 };
 
