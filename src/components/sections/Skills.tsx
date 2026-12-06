@@ -3,16 +3,33 @@ import { useState } from "react";
 import { Boxes, Code2, Database, Network, type LucideIcon } from "lucide-react";
 import { SectionHeading, TiltCard } from "@/components/site/Motion";
 import { skills, codingProfiles } from "@/data/portfolio";
+import bootstrapIcon from "@/assets/skill-icons/bootstrap.svg";
 import css3Icon from "@/assets/skill-icons/css3.svg";
+import dockerIcon from "@/assets/skill-icons/docker.svg";
 import expressIcon from "@/assets/skill-icons/express.svg";
+import figmaIcon from "@/assets/skill-icons/figma.svg";
+import framerIcon from "@/assets/skill-icons/framer.svg";
 import gitIcon from "@/assets/skill-icons/git.svg";
 import githubIcon from "@/assets/skill-icons/github.svg";
 import html5Icon from "@/assets/skill-icons/html5.svg";
 import javascriptIcon from "@/assets/skill-icons/javascript.svg";
+import jupyterIcon from "@/assets/skill-icons/jupyter.svg";
+import jsonWebTokensIcon from "@/assets/skill-icons/jsonwebtokens.svg";
+import linuxIcon from "@/assets/skill-icons/linux.svg";
 import mongodbIcon from "@/assets/skill-icons/mongodb.svg";
+import mysqlIcon from "@/assets/skill-icons/mysql.svg";
 import nodejsIcon from "@/assets/skill-icons/nodejs.svg";
+import numpyIcon from "@/assets/skill-icons/numpy.svg";
+import pandasIcon from "@/assets/skill-icons/pandas.svg";
+import postgresqlIcon from "@/assets/skill-icons/postgresql.svg";
+import postmanIcon from "@/assets/skill-icons/postman.svg";
 import pythonIcon from "@/assets/skill-icons/python.svg";
 import reactIcon from "@/assets/skill-icons/react.svg";
+import scikitLearnIcon from "@/assets/skill-icons/scikitlearn.svg";
+import tailwindIcon from "@/assets/skill-icons/tailwindcss.svg";
+import tensorflowIcon from "@/assets/skill-icons/tensorflow.svg";
+import typescriptIcon from "@/assets/skill-icons/typescript.svg";
+import vercelIcon from "@/assets/skill-icons/vercel.svg";
 import vscodeIcon from "@/assets/skill-icons/vscode.svg";
 
 type SkillIcon =
@@ -24,16 +41,33 @@ const skillIcons: Record<string, SkillIcon> = {
   CSS3: { type: "image", src: css3Icon },
   JavaScript: { type: "image", src: javascriptIcon },
   "React.js": { type: "image", src: reactIcon },
+  "Tailwind CSS": { type: "image", src: tailwindIcon },
+  Bootstrap: { type: "image", src: bootstrapIcon },
+  "Framer Motion": { type: "image", src: framerIcon },
+  TypeScript: { type: "image", src: typescriptIcon },
   "Node.js": { type: "image", src: nodejsIcon },
   "Express.js": { type: "image", src: expressIcon },
   "REST APIs": { type: "lucide", Icon: Network, color: "#22D3EE" },
+  JWT: { type: "image", src: jsonWebTokensIcon },
+  Postman: { type: "image", src: postmanIcon },
   Python: { type: "image", src: pythonIcon },
   "Data Structures": { type: "lucide", Icon: Boxes, color: "#8B5CF6" },
   MongoDB: { type: "image", src: mongodbIcon },
   SQL: { type: "lucide", Icon: Database, color: "#4479A1" },
+  MySQL: { type: "image", src: mysqlIcon },
+  PostgreSQL: { type: "image", src: postgresqlIcon },
   Git: { type: "image", src: gitIcon },
   GitHub: { type: "image", src: githubIcon },
   "VS Code": { type: "image", src: vscodeIcon },
+  Vercel: { type: "image", src: vercelIcon },
+  Figma: { type: "image", src: figmaIcon },
+  Linux: { type: "image", src: linuxIcon },
+  Docker: { type: "image", src: dockerIcon },
+  NumPy: { type: "image", src: numpyIcon },
+  pandas: { type: "image", src: pandasIcon },
+  "scikit-learn": { type: "image", src: scikitLearnIcon },
+  TensorFlow: { type: "image", src: tensorflowIcon },
+  Jupyter: { type: "image", src: jupyterIcon },
 };
 
 function SkillIconView({ icon }: { icon: SkillIcon }) {

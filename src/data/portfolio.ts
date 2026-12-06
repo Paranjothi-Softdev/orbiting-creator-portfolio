@@ -23,13 +23,14 @@ export const socials: { name: string; url: string; short: string }[] = [
   { name: "X", url: "https://x.com/", short: "X" },
 ];
 
-export type SkillCategory = "Frontend" | "Backend" | "Programming" | "Database" | "Tools";
+export type SkillCategory = "Frontend" | "Backend" | "Programming" | "Database" | "Tools" | "AI/ML";
 export const skills: { category: SkillCategory; items: string[] }[] = [
-  { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "React.js"] },
-  { category: "Backend", items: ["Node.js", "Express.js", "REST APIs"] },
+  { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS", "Bootstrap", "Framer Motion", "TypeScript"] },
+  { category: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT", "Postman"] },
   { category: "Programming", items: ["Python", "Data Structures"] },
-  { category: "Database", items: ["MongoDB", "SQL"] },
-  { category: "Tools", items: ["Git", "GitHub", "VS Code"] },
+  { category: "Database", items: ["MongoDB", "SQL", "MySQL", "PostgreSQL"] },
+  { category: "Tools", items: ["Git", "GitHub", "VS Code", "Vercel", "Figma", "Linux", "Docker"] },
+  { category: "AI/ML", items: ["NumPy", "pandas", "scikit-learn", "TensorFlow", "Jupyter"] },
 ];
 
 export type ProjectCategory = "Frontend" | "Full Stack" | "Python" | "AI/ML";
