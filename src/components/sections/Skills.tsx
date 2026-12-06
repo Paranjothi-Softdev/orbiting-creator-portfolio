@@ -124,9 +124,13 @@ export function SkillsSection() {
           {codingProfiles.map((p) => (
             <TiltCard key={p.platform} className="p-6">
               <h3 className="text-xl font-bold">{p.platform}</h3>
-              <p className="mt-1 font-mono text-xs text-cyan">{p.username ?? "username coming soon"}</p>
+              <p className="mt-1 font-mono text-xs text-cyan">
+                {p.username && p.url
+                  ? <a href={p.url} target="_blank" rel="noreferrer" className="hover:text-accent">{p.username}</a>
+                  : p.username ?? "username coming soon"}
+              </p>
               <p className="mt-3 text-sm text-muted-foreground">{p.description}</p>
-              {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent">View profile →</a>}
+              {p.url && !p.username && <a href={p.url} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm text-accent">View profile →</a>}
             </TiltCard>
           ))}
         </div>
