@@ -82,6 +82,7 @@ export const codingProfiles: { platform: string; username: string | null; url: s
 
 export const timeline = [
   { label: "Now", title: "MCA — Sathyabama Institute of Science and Technology", text: "Deepening full stack and AI fundamentals." },
+  { label: "2021 – 2024", title: "BCA — St. Joseph's College of Arts and Science", text: "Bachelor of Computer Applications, affiliated with Annamalai University." },
   { label: "Building", title: "MERN & Python projects", text: "Finance intelligence, e-commerce, inventory and job tracking apps." },
   { label: "Foundations", title: "Python, JavaScript & Data Structures", text: "Core programming and problem solving." },
 ];
