@@ -1,0 +1,78 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import { profile, socials } from "@/data/portfolio";
+
+const links = [
+  { to: "/", label: "Home" }, { to: "/about", label: "About" }, { to: "/skills", label: "Skills" },
+  { to: "/projects", label: "Projects" }, { to: "/articles", label: "Articles" }, { to: "/contact", label: "Contact" },
+] as const;
+
+export function Nav() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <motion.header initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }} className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+        <nav className="glass flex w-full max-w-5xl items-center justify-between rounded-full px-5 py-3">
+          <Link to="/" className="font-display text-lg font-bold"><span className="text-gradient">{profile.name}</span><span className="text-cyan">.</span></Link>
+          <ul className="hidden items-center gap-1 md:flex">
+            {links.map((l) => (
+              <li key={l.to} className="relative">
+                <Link to={l.to} className={`relative block px-4 py-2 text-sm transition-colors ${path === l.to ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                  {path === l.to && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-muted" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+                  {l.label}
+                  {path === l.to && <motion.span layoutId="nav-line" className="absolute inset-x-4 -bottom-0.5 h-px bg-accent" />}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="flex flex-col gap-1.5 p-2 md:hidden">
+            <span className="h-0.5 w-6 bg-foreground" /><span className="h-0.5 w-4 bg-accent" />
+          </button>
+        </nav>
+      </motion.header>
+      <AnimatePresence>
+        {open && (
+          <motion.div initial={{ clipPath: "circle(0% at 90% 5%)" }} animate={{ clipPath: "circle(150% at 90% 5%)" }} exit={{ clipPath: "circle(0% at 90% 5%)" }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-0 z-[60] flex flex-col bg-background/95 p-8 backdrop-blur-xl">
+            <button aria-label="Close menu" onClick={() => setOpen(false)} className="self-end p-2 text-3xl">×</button>
+            <ul className="mt-10 flex flex-col gap-4">
+              {links.map((l, i) => (
+                <motion.li key={l.to} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.06 }}>
+                  <Link to={l.to} onClick={() => setOpen(false)} className={`font-display text-4xl font-bold ${path === l.to ? "text-gradient" : ""}`}>{l.label}</Link>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+export function SocialRail() {
+  return (
+    <aside className="fixed bottom-0 left-6 z-40 hidden flex-col items-center gap-4 lg:flex">
+      {socials.map((s) => (
+        <motion.a key={s.name} href={s.url} target="_blank" rel="noreferrer" aria-label={s.name} whileHover={{ y: -4, scale: 1.1 }}
+          className="glass flex h-10 w-10 items-center justify-center rounded-full font-mono text-xs text-muted-foreground transition-colors hover:border-accent hover:text-accent hover:shadow-[0_0_20px_var(--accent)] focus-visible:outline-2 focus-visible:outline-accent">
+          {s.short}
+        </motion.a>
+      ))}
+      <span className="h-24 w-px bg-gradient-to-b from-accent to-transparent" />
+    </aside>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row">
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} {profile.name}. Crafted with code & curiosity.</p>
+        <ul className="flex gap-5">
+          {socials.map((s) => (<li key={s.name}><a href={s.url} target="_blank" rel="noreferrer" className="text-sm text-muted-foreground transition-colors hover:text-accent">{s.name}</a></li>))}
+        </ul>
+      </div>
+    </footer>
+  );
+}
