@@ -1,8 +1,41 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import {
+  Atom,
+  Boxes,
+  Braces,
+  Code2,
+  CodeXml,
+  Database,
+  FileCode,
+  Github,
+  GitBranch,
+  Network,
+  Palette,
+  Route,
+  Server,
+  Terminal,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHeading, TiltCard } from "@/components/site/Motion";
 import { skills, codingProfiles } from "@/data/portfolio";
 
+const skillIcons: Record<string, { icon: LucideIcon; color: string }> = {
+  HTML5: { icon: FileCode, color: "#E44D26" },
+  CSS3: { icon: Palette, color: "#1572B6" },
+  JavaScript: { icon: Braces, color: "#F7DF1E" },
+  "React.js": { icon: Atom, color: "#61DAFB" },
+  "Node.js": { icon: Server, color: "#339933" },
+  "Express.js": { icon: Route, color: "#E5E7EB" },
+  "REST APIs": { icon: Network, color: "#22D3EE" },
+  Python: { icon: Terminal, color: "#3776AB" },
+  "Data Structures": { icon: Boxes, color: "#8B5CF6" },
+  MongoDB: { icon: Database, color: "#47A248" },
+  SQL: { icon: Database, color: "#4479A1" },
+  Git: { icon: GitBranch, color: "#F05032" },
+  GitHub: { icon: Github, color: "#E5E7EB" },
+  "VS Code": { icon: CodeXml, color: "#007ACC" },
+};
 
 export function SkillsSection() {
   const [cat, setCat] = useState("All");
@@ -21,15 +54,24 @@ export function SkillsSection() {
       </div>
       <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
-          {items.map((s, i) => (
-            <motion.div key={s.category + s.name} layout initial={{ opacity: 0, scale: 0.8, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ delay: i * 0.04 }}>
-              <TiltCard className="p-6">
-                <motion.div animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 3 + (i % 3) }} className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted font-display text-lg font-bold text-gradient">{s.name.slice(0, 2)}</motion.div>
-                <h3 className="text-lg font-bold">{s.name}</h3>
-                <p className="font-mono text-xs text-muted-foreground">{s.category}</p>
-              </TiltCard>
-            </motion.div>
-          ))}
+          {items.map((s, i) => {
+            const { icon: Icon, color } = skillIcons[s.name] ?? { icon: Code2, color: "currentColor" };
+            return (
+              <motion.div key={s.category + s.name} layout initial={{ opacity: 0, scale: 0.8, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ delay: i * 0.04 }}>
+                <TiltCard className="p-6">
+                  <div className="flex items-center gap-3">
+                    <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 3 + (i % 3) }} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-muted">
+                      <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} style={{ color }} />
+                    </motion.div>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-bold">{s.name}</h3>
+                      <p className="font-mono text-xs text-muted-foreground">{s.category}</p>
+                    </div>
+                  </div>
+                </TiltCard>
+              </motion.div>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
       <div className="mt-28">
