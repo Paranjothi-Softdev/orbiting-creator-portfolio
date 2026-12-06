@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { CursorGlow } from "../components/site/CursorGlow";
 import { Backdrop } from "../components/site/Backdrop";
 import { Nav, SocialRail, Footer } from "../components/site/Nav";
 import appCss from "../styles.css?url";
@@ -129,6 +130,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Backdrop />
+      <CursorGlow />
       <Nav />
       <SocialRail />
       <Outlet />

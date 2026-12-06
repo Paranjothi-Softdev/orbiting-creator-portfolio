@@ -10,6 +10,8 @@ export const profile = {
   interests: ["Full Stack Development", "Frontend Engineering", "Creative Web Development", "Artificial Intelligence"],
   email: "paranjothi.career@gmail.com",
   // Put your PDF at public/resume.pdf and set this to "/resume.pdf".
+  // Set to your photo URL to show it on the homepage.
+  photoUrl: null as string | null,
   resumeUrl: null as string | null,
 };
 
