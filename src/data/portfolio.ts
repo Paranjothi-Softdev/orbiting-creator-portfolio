@@ -1,3 +1,4 @@
+import portrait from "@/assets/paranjothi-portrait.png.asset.json";
 // Edit everything about the portfolio here — components read only from this file.
 export const profile = {
   name: "Paranjothi",
@@ -11,7 +12,7 @@ export const profile = {
   email: "paranjothi.career@gmail.com",
   // Put your PDF at public/resume.pdf and set this to "/resume.pdf".
   // Set to your photo URL to show it on the homepage.
-  photoUrl: null as string | null,
+  photoUrl: portrait.url as string | null,
   resumeUrl: null as string | null,
 };
 
