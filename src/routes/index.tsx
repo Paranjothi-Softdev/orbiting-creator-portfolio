@@ -6,6 +6,11 @@ import { Magnetic, Page, SplitText } from "@/components/site/Motion";
 import { CTA } from "@/components/site/CTA";
 import { ResumeLink } from "@/components/site/Resume";
 import { profile, skills } from "@/data/portfolio";
+import { AboutSection } from "@/components/sections/About";
+import { SkillsSection } from "@/components/sections/Skills";
+import { ProjectsSection } from "@/components/sections/Projects";
+import { ArticlesSection } from "@/components/sections/Articles";
+import { ContactSection } from "@/components/sections/Contact";
 
 const HeroScene = lazy(() => import("@/components/site/HeroScene"));
 
@@ -18,7 +23,7 @@ function Home() {
   const tech = Array.from(new Set(skills.flatMap((s) => s.items)));
   return (
     <Page kind="home">
-      <section className="grid min-h-[80vh] items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <section id="home" className="grid min-h-[80vh] items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div className="relative z-10">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm">
             <span className="relative flex h-2 w-2"><span className="absolute h-full w-full animate-ping rounded-full bg-cyan opacity-75" /><span className="h-2 w-2 rounded-full bg-cyan" /></span>
@@ -50,7 +55,12 @@ function Home() {
           {[...tech, ...tech].map((t, i) => <span key={i}>{t} <span className="text-primary">✦</span></span>)}
         </motion.div>
       </div>
+      <AboutSection />
+      <SkillsSection />
+      <ProjectsSection />
       <CTA />
+      <ArticlesSection />
+      <ContactSection />
     </Page>
   );
 }

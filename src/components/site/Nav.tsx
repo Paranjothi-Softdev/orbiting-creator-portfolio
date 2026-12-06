@@ -1,15 +1,30 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile, socials } from "@/data/portfolio";
 
 const links = [
-  { to: "/", label: "Home" }, { to: "/about", label: "About" }, { to: "/skills", label: "Skills" },
-  { to: "/projects", label: "Projects" }, { to: "/articles", label: "Articles" }, { to: "/contact", label: "Contact" },
+  { id: "home", label: "Home" }, { id: "about", label: "About" }, { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" }, { id: "articles", label: "Articles" }, { id: "contact", label: "Contact" },
 ] as const;
+
+function useActiveSection() {
+  const [active, setActive] = useState("home");
+  useEffect(() => {
+    const els = links.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
 
 export function Nav() {
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const section = useActiveSection();
+  const isActive = (id: string) => (path === "/" ? section === id : path === "/" + id || (id === "home" && path === "/"));
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -18,11 +33,11 @@ export function Nav() {
           <Link to="/" className="font-display text-lg font-bold"><span className="text-gradient">{profile.name}</span><span className="text-cyan">.</span></Link>
           <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
-              <li key={l.to} className="relative">
-                <Link to={l.to} className={`relative block px-4 py-2 text-sm transition-colors ${path === l.to ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-                  {path === l.to && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-muted" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+              <li key={l.id} className="relative">
+                <Link to="/" hash={l.id} className={`relative block px-4 py-2 text-sm transition-colors ${isActive(l.id) ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                  {isActive(l.id) && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-muted" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
                   {l.label}
-                  {path === l.to && <motion.span layoutId="nav-line" className="absolute inset-x-4 -bottom-0.5 h-px bg-accent" />}
+                  {isActive(l.id) && <motion.span layoutId="nav-line" className="absolute inset-x-4 -bottom-0.5 h-px bg-accent" />}
                 </Link>
               </li>
             ))}
@@ -38,8 +53,8 @@ export function Nav() {
             <button aria-label="Close menu" onClick={() => setOpen(false)} className="self-end p-2 text-3xl">×</button>
             <ul className="mt-10 flex flex-col gap-4">
               {links.map((l, i) => (
-                <motion.li key={l.to} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.06 }}>
-                  <Link to={l.to} onClick={() => setOpen(false)} className={`font-display text-4xl font-bold ${path === l.to ? "text-gradient" : ""}`}>{l.label}</Link>
+                <motion.li key={l.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.06 }}>
+                  <Link to="/" hash={l.id} onClick={() => setOpen(false)} className={`font-display text-4xl font-bold ${isActive(l.id) ? "text-gradient" : ""}`}>{l.label}</Link>
                 </motion.li>
               ))}
             </ul>
