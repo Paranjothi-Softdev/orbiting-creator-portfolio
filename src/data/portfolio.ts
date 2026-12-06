@@ -27,7 +27,7 @@ export type SkillCategory = "Frontend" | "Backend" | "Programming" | "Database" 
 export const skills: { category: SkillCategory; items: string[] }[] = [
   { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS", "Bootstrap", "Framer Motion", "TypeScript"] },
   { category: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT", "Postman"] },
-  { category: "Programming", items: ["Python", "Data Structures"] },
+  { category: "Programming", items: ["Python", "Java", "Data Structures"] },
   { category: "Database", items: ["MongoDB", "SQL", "MySQL", "PostgreSQL"] },
   { category: "Tools", items: ["Git", "GitHub", "VS Code", "Vercel", "Figma", "Linux", "Docker"] },
   { category: "AI/ML", items: ["NumPy", "pandas", "scikit-learn", "TensorFlow", "Jupyter"] },

@@ -13,6 +13,7 @@ import gitIcon from "@/assets/skill-icons/git.svg";
 import githubIcon from "@/assets/skill-icons/github.svg";
 import html5Icon from "@/assets/skill-icons/html5.svg";
 import javascriptIcon from "@/assets/skill-icons/javascript.svg";
+import javaIcon from "@/assets/skill-icons/java.svg";
 import jupyterIcon from "@/assets/skill-icons/jupyter.svg";
 import jsonWebTokensIcon from "@/assets/skill-icons/jsonwebtokens.svg";
 import linuxIcon from "@/assets/skill-icons/linux.svg";
@@ -51,6 +52,7 @@ const skillIcons: Record<string, SkillIcon> = {
   JWT: { type: "image", src: jsonWebTokensIcon },
   Postman: { type: "image", src: postmanIcon },
   Python: { type: "image", src: pythonIcon },
+  Java: { type: "image", src: javaIcon },
   "Data Structures": { type: "lucide", Icon: Boxes, color: "#8B5CF6" },
   MongoDB: { type: "image", src: mongodbIcon },
   SQL: { type: "lucide", Icon: Database, color: "#4479A1" },
