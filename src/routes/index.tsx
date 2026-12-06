@@ -44,7 +44,7 @@ function Home() {
           <div className="absolute inset-0"><ClientOnly fallback={null}><Suspense fallback={null}><HeroScene /></Suspense></ClientOnly></div>
           <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.8, duration: 1 }} className="pointer-events-none relative">
             <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }} className="photo-frame h-52 w-52 md:h-64 md:w-64">
-              {profile.photoUrl ? <img src={profile.photoUrl} alt={`Portrait of ${profile.name}`} className="h-full w-full rounded-full object-cover" />
+              {profile.photoUrl ? <img src={profile.photoUrl} alt={`Portrait of ${profile.name}`} fetchPriority="high" className="h-full w-full rounded-full object-cover" />
                 : <div className="flex h-full w-full items-center justify-center rounded-full bg-secondary font-display text-6xl font-extrabold"><span className="text-gradient">{profile.name[0]}</span></div>}
             </motion.div>
           </motion.div>

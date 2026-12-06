@@ -1,4 +1,4 @@
-import portrait from "@/assets/Gemini_Generated_Image_wgmr6wgmr6wgmr6w.png";
+import portrait from "@/assets/Gemini_Generated_Image_wgmr6wgmr6wgmr6w.jpg";
 // Edit everything about the portfolio here — components read only from this file.
 export const profile = {
   name: "Paranjothi",
