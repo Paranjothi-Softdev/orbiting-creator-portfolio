@@ -185,3 +185,11 @@
 }
 .cursor-spot { background: radial-gradient(circle, color-mix(in oklab, var(--primary) 22%, transparent), color-mix(in oklab, var(--accent) 8%, transparent) 40%, transparent 70%); mix-blend-mode: screen; }
 .photo-frame { border-radius: 9999px; padding: 4px; background: conic-gradient(from var(--angle), var(--primary), var(--accent), var(--cyan), var(--primary)); animation: spin-angle 6s linear infinite; box-shadow: 0 0 60px -10px var(--primary), 0 0 120px -30px var(--accent); }
+.profile-link { position: relative; text-decoration: none; }
+.profile-link::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -3px; height: 2px; border-radius: 9999px;
+  background: var(--cyan); box-shadow: 0 0 8px var(--cyan); transform: scaleX(0); transform-origin: left;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.profile-link:hover::after, .profile-link:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .profile-link::after { transition: none; } }
