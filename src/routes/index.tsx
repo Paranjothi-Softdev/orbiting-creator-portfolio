@@ -24,13 +24,13 @@ function Home() {
   return (
     <Page kind="home">
       <section id="home" className="grid min-h-[80vh] items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
-        <div className="relative z-10">
+        <div className="relative z-10 min-w-0">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm">
             <span className="relative flex h-2 w-2"><span className="absolute h-full w-full animate-ping rounded-full bg-cyan opacity-75" /><span className="h-2 w-2 rounded-full bg-cyan" /></span>
             Open to Opportunities
           </motion.div>
           <p className="eyebrow mb-3">Hello, I'm</p>
-          <h1 className="whitespace-nowrap text-5xl font-extrabold leading-none sm:text-6xl xl:text-[4.25rem] [perspective:600px]">
+          <h1 className="whitespace-nowrap text-[8.4vw] font-extrabold leading-none sm:text-6xl xl:text-[4.25rem] [perspective:600px]">
             <SplitText text={profile.name.toUpperCase()} className="text-gradient" delay={0.3} />
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-6 font-display text-2xl font-semibold md:text-3xl">{profile.title}</motion.p>
