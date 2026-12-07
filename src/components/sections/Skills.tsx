@@ -96,20 +96,20 @@ export function SkillsSection() {
           </button>
         ))}
       </div>
-      <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <motion.div layout className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {items.map((s, i) => {
             const icon = skillIcons[s.name] ?? { type: "lucide", Icon: Code2, color: "currentColor" };
             return (
               <motion.div key={s.category + s.name} layout initial={{ opacity: 0, scale: 0.8, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ delay: i * 0.04 }}>
                 <TiltCard className="p-6">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col items-start gap-3 min-[360px]:flex-row min-[360px]:items-center">
                     <motion.div animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 3 + (i % 3) }} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-muted">
                       <SkillIconView icon={icon} />
                     </motion.div>
                     <div className="min-w-0">
-                      <h3 className="text-lg font-bold">{s.name}</h3>
-                      <p className="font-mono text-xs text-muted-foreground">{s.category}</p>
+                      <h3 className="break-all text-base font-bold min-[360px]:text-lg">{s.name}</h3>
+                      <p className="break-words font-mono text-xs text-muted-foreground">{s.category}</p>
                     </div>
                   </div>
                 </TiltCard>
@@ -123,7 +123,7 @@ export function SkillsSection() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {codingProfiles.map((p) => (
             <TiltCard key={p.platform} className="p-6">
-              <h3 className="text-xl font-bold">{p.platform}</h3>
+              <h3 className="break-all text-base font-bold sm:text-xl">{p.platform}</h3>
               <p className="mt-1 font-mono text-xs text-cyan">
                 {p.username && p.url
                   ? <a href={p.url} target="_blank" rel="noreferrer" className="profile-link hover:text-accent">{p.username}</a>

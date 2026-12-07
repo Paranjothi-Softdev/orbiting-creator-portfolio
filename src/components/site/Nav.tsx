@@ -1,7 +1,17 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile, socials } from "@/data/portfolio";
+
+type Theme = "dark" | "light";
+const themeStorageKey = "portfolio-theme";
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", theme === "dark");
+  root.classList.toggle("light", theme === "light");
+}
 
 const links = [
   { id: "home", label: "Home" }, { id: "about", label: "About" }, { id: "skills", label: "Skills" },
@@ -26,6 +36,22 @@ export function Nav() {
   const section = useActiveSection();
   const isActive = (id: string) => (path === "/" ? section === id : path === "/" + id || (id === "home" && path === "/"));
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem(themeStorageKey);
+    const initialTheme: Theme = savedTheme === "light" ? "light" : "dark";
+    setTheme(initialTheme);
+    applyTheme(initialTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    window.localStorage.setItem(themeStorageKey, nextTheme);
+    applyTheme(nextTheme);
+    setTheme(nextTheme);
+  };
+
   return (
     <>
       <motion.header initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }} className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
@@ -42,9 +68,33 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="flex flex-col gap-1.5 p-2 md:hidden">
-            <span className="h-0.5 w-6 bg-foreground" /><span className="h-0.5 w-4 bg-accent" />
-          </button>
+          <div className="flex items-center gap-2">
+            <motion.button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              whileTap={{ scale: 0.92 }}
+              className="glass flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  aria-hidden="true"
+                  initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex"
+                >
+                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+            <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="flex flex-col gap-1.5 p-2 md:hidden">
+              <span className="h-0.5 w-6 bg-foreground" /><span className="h-0.5 w-4 bg-accent" />
+            </button>
+          </div>
         </nav>
       </motion.header>
       <AnimatePresence>

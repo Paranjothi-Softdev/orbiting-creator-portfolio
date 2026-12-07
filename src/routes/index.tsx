@@ -30,7 +30,7 @@ function Home() {
             Open to Opportunities
           </motion.div>
           <p className="eyebrow mb-3">Hello, I'm</p>
-          <h1 className="whitespace-nowrap text-[8.4vw] font-extrabold leading-none sm:text-6xl xl:text-[4.25rem] [perspective:600px]">
+          <h1 className="whitespace-nowrap text-[clamp(1rem,6.8vw,3.75rem)] font-extrabold leading-none sm:text-[clamp(2.5rem,7vw,3.75rem)] lg:text-[clamp(2.5rem,3.6vw,3rem)] [perspective:600px]">
             <SplitText text={profile.name.toUpperCase()} className="text-gradient" delay={0.3} />
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-6 font-display text-2xl font-semibold md:text-3xl">{profile.title}</motion.p>

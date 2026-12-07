@@ -37,14 +37,14 @@ export function ContactSection() {
   return (
     <section id="contact" className="scroll-mt-28 py-20">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <Reveal>
+        <Reveal className="min-w-0">
           <p className="eyebrow mb-4">Contact</p>
-          <h1 className="text-5xl font-bold md:text-7xl">Let's <span className="text-gradient">Connect</span></h1>
+          <h1 className="text-[clamp(2rem,10vw,3rem)] font-bold md:text-7xl">Let's <span className="text-gradient">Connect</span></h1>
           <p className="mt-6 text-lg text-muted-foreground">Have an opportunity, an idea, or just want to discuss technology? Feel free to reach out.</p>
-          <a href={`mailto:${profile.email}`} className="mt-8 inline-block font-display text-2xl text-accent hover:underline">{profile.email}</a>
+          <a href={`mailto:${profile.email}`} className="mt-8 inline-block max-w-full break-words font-display text-[clamp(0.9rem,5vw,1.5rem)] text-accent hover:underline">{profile.email}</a>
           <ul className="mt-8 flex flex-wrap gap-3">{socials.map((s) => <li key={s.name}><a href={s.url} target="_blank" rel="noreferrer" className="btn-glass !px-4 !py-2 text-sm">{s.name}</a></li>)}</ul>
         </Reveal>
-        <Reveal delay={0.15}>
+        <Reveal delay={0.15} className="min-w-0">
           <form noValidate onSubmit={submit} className="glass rounded-3xl p-8 shadow-[var(--shadow-glow)]">
             <div className="grid gap-5 sm:grid-cols-2">{input("name", "Full Name")}{input("email", "Email Address", "email")}</div>
             <div className="mt-5 grid gap-5">{input("subject", "Subject")}{input("message", "Message")}</div>
