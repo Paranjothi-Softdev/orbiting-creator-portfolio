@@ -36,14 +36,14 @@ export const skills: { category: SkillCategory; items: string[] }[] = [
 export type ProjectCategory = "Frontend" | "Full Stack" | "Python" | "AI/ML";
 export type Project = {
   title: string; description: string; tech: string[]; categories: ProjectCategory[];
-  github: string | null; live: string | null; features: string[]; hue: number;
+  github: string | null; live: string | null; image?: string | null; features: string[]; hue: number;
 };
 export const projects: Project[] = [
   {
     title: "Smart Job Application Tracker",
     description: "A responsive job application management platform that helps users organize, track, search, and manage job applications with status-based dashboards and analytics.",
     tech: ["React.js", "JavaScript", "CSS", "LocalStorage", "Recharts"], categories: ["Frontend"],
-    github: null, live: null, hue: 292,
+    github: "https://github.com/Paranjothi-Softdev/Simple_jobtracker", live: "https://simplejobtracker.vercel.app/", image: "/smart-job-tracker-screenshot.jpg", hue: 292,
     features: ["Status-based dashboards", "Search and filtering", "Analytics charts", "Persistent local storage"],
   },
   {

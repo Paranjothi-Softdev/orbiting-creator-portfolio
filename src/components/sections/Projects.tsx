@@ -8,9 +8,24 @@ const filters = ["All", "Frontend", "Full Stack", "Python", "AI/ML"] as const;
 
 function Preview({ p }: { p: Project }) {
   return (
-    <div className="relative h-48 overflow-hidden" style={{ background: `radial-gradient(circle at 30% 30%, oklch(0.6 0.22 ${p.hue}), transparent 60%), radial-gradient(circle at 80% 70%, oklch(0.75 0.14 ${p.hue - 60}), transparent 55%), var(--secondary)` }}>
-      <div className="bg-grid absolute inset-0 opacity-60" />
-      <p className="absolute bottom-4 left-5 font-display text-5xl font-extrabold text-foreground/20 transition-transform duration-700 group-hover:scale-110">{p.title.split(" ").map((w) => w[0]).join("").slice(0, 3)}</p>
+    <div
+      className="relative h-48 overflow-hidden"
+      style={p.image ? undefined : { background: `radial-gradient(circle at 30% 30%, oklch(0.6 0.22 ${p.hue}), transparent 60%), radial-gradient(circle at 80% 70%, oklch(0.75 0.14 ${p.hue - 60}), transparent 55%), var(--secondary)` }}
+    >
+      {p.image ? (
+        <img
+          src={p.image}
+          alt={`${p.title} screenshot`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <>
+          <div className="bg-grid absolute inset-0 opacity-60" />
+          <p className="absolute bottom-4 left-5 font-display text-5xl font-extrabold text-foreground/20 transition-transform duration-700 group-hover:scale-110">{p.title.split(" ").map((w) => w[0]).join("").slice(0, 3)}</p>
+        </>
+      )}
     </div>
   );
 }
@@ -18,8 +33,32 @@ function Preview({ p }: { p: Project }) {
 function Links({ p }: { p: Project }) {
   return (
     <div className="flex gap-3">
-      {p.github ? <a href={p.github} target="_blank" rel="noreferrer" className="btn-glass !px-4 !py-2 text-sm">GitHub</a> : <span className="chip">Repo soon</span>}
-      {p.live ? <a href={p.live} target="_blank" rel="noreferrer" className="btn-hero !px-4 !py-2 text-sm">Live demo</a> : <span className="chip">Demo soon</span>}
+      {p.github ? (
+        <motion.a
+          href={p.github}
+          target="_blank"
+          rel="noreferrer"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          className="btn-glass !px-4 !py-2 text-sm"
+        >
+          Source code
+        </motion.a>
+      ) : <span className="chip">Repo soon</span>}
+      {p.live ? (
+        <motion.a
+          href={p.live}
+          target="_blank"
+          rel="noreferrer"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          className="btn-hero !px-4 !py-2 text-sm"
+        >
+          Live demo
+        </motion.a>
+      ) : <span className="chip">Demo soon</span>}
     </div>
   );
 }
