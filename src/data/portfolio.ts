@@ -75,9 +75,9 @@ export const articles: { title: string; intro: string; date: string; readTime: s
 // Add your usernames + profile URLs. Stats only when verified.
 export const codingProfiles: { platform: string; username: string | null; url: string | null; description: string }[] = [
   { platform: "LeetCode", username: "ParanjothiCode", url: "https://leetcode.com/u/ParanjothiCode/", description: "Algorithm and data structure practice." },
-  { platform: "HackerRank", username: null, url: null, description: "Skill challenges in Python and JavaScript." },
-  { platform: "CodeChef", username: null, url: null, description: "Competitive programming contests." },
-  { platform: "GeeksforGeeks", username: null, url: null, description: "Problem solving and CS fundamentals." },
+  { platform: "HackerRank", username: "paranjothigokul", url: "https://www.hackerrank.com/profile/paranjothigokul", description: "Skill challenges in Python and JavaScript." },
+  { platform: "CodeChef", username: "paranjothichef", url: "https://www.codechef.com/users/paranjothichef", description: "Competitive programming contests." },
+  { platform: "GeeksforGeeks", username: "Paranjothi", url: "https://www.geeksforgeeks.org/profile/paranjotatgo", description: "Problem solving and CS fundamentals." },
 ];
 
 export const timeline = [
