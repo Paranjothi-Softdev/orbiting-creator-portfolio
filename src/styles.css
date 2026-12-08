@@ -160,6 +160,16 @@ html.light {
   ::selection { background: color-mix(in oklab, var(--primary) 50%, transparent); }
 }
 
+/* Hide Lovable's injected preview badge without changing the app content. */
+#lovable-badge,
+.lovable-badge,
+lovable-badge,
+[data-lovable-badge] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 @utility text-gradient {
   background: var(--gradient-brand);
   -webkit-background-clip: text; background-clip: text; color: transparent;
