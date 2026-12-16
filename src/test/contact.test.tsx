@@ -105,4 +105,16 @@ describe("contact form", () => {
     ));
     expect(await screen.findByRole("status")).toHaveTextContent("Message sent successfully");
   });
+
+  it("prevents the browser's default navigation when submitting a contact message", async () => {
+    render(<ContactSection />);
+    fillValidForm();
+    const form = screen.getByRole("button", { name: "Send Message →" }).closest("form");
+    if (!form) throw new Error("Contact form is missing");
+    const submission = new Event("submit", { bubbles: true, cancelable: true });
+    fireEvent(form, submission);
+
+    expect(submission.defaultPrevented).toBe(true);
+    await waitFor(() => expect(sendMock).toHaveBeenCalledTimes(1));
+  });
 });
