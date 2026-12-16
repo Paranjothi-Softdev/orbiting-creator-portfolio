@@ -18,7 +18,7 @@ export const profile = {
 // Public EmailJS browser configuration. Never put an EmailJS private key here.
 export const emailjsConfig = {
   serviceId: "service_4hlte3c",
-  templateId: "",
+  templateId: "template_8hdajb8",
   publicKey: "",
 };
 

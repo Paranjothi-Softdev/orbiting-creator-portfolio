@@ -74,4 +74,18 @@ describe("contact form", () => {
     expect(await screen.findByText(/Email sending is not configured yet/)).toBeInTheDocument();
     expect(sendMock).not.toHaveBeenCalled();
   });
+
+  it("uses the configured EmailJS template when no environment override exists", async () => {
+    vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", undefined);
+    render(<ContactSection />);
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+
+    await waitFor(() => expect(sendMock).toHaveBeenCalledWith(
+      "service_test",
+      "template_8hdajb8",
+      expect.objectContaining({ to_email: "paranjothi.career@gmail.com" }),
+      { publicKey: "public_test" },
+    ));
+  });
 });
