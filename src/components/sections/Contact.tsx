@@ -1,10 +1,13 @@
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { Reveal } from "@/components/site/Motion";
-import { profile, socials } from "@/data/portfolio";
-
+import { emailjsConfig, profile, socials } from "@/data/portfolio";
 
 type Fields = { name: string; email: string; subject: string; message: string };
+type SendState = "idle" | "sending" | "sent" | "error" | "unconfigured";
+const emptyFields: Fields = { name: "", email: "", subject: "", message: "" };
+
 export function validate(f: Fields) {
   const e: Partial<Record<keyof Fields, string>> = {};
   if (f.name.trim().length < 2) e.name = "Please enter your name.";
@@ -14,18 +17,59 @@ export function validate(f: Fields) {
   return e;
 }
 
-export function ContactSection() {
-  const [f, setF] = useState<Fields>({ name: "", email: "", subject: "", message: "" });
-  const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
-  const submit = (ev: FormEvent) => {
-    ev.preventDefault();
-    const e = validate(f); setErrors(e);
-    if (Object.keys(e).length) return;
-    setState("sending");
-    const body = encodeURIComponent(`${f.message}\n\n— ${f.name} (${f.email})`);
-    setTimeout(() => { window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(f.subject)}&body=${body}`; setState("sent"); }, 600);
+function getEmailJsConfig() {
+  const serviceIdEnv = import.meta.env["VITE_EMAILJS_SERVICE_ID"] as string | undefined;
+  const templateIdEnv = import.meta.env["VITE_EMAILJS_TEMPLATE_ID"] as string | undefined;
+  const publicKeyEnv = import.meta.env["VITE_EMAILJS_PUBLIC_KEY"] as string | undefined;
+  return {
+    serviceId: serviceIdEnv === undefined ? emailjsConfig.serviceId : serviceIdEnv.trim(),
+    templateId: templateIdEnv === undefined ? emailjsConfig.templateId : templateIdEnv.trim(),
+    publicKey: publicKeyEnv === undefined ? emailjsConfig.publicKey : publicKeyEnv.trim(),
   };
+}
+
+export function ContactSection() {
+  const [f, setF] = useState<Fields>(emptyFields);
+  const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
+  const [state, setState] = useState<SendState>("idle");
+
+  const submit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    if (state === "sending") return;
+    const e = validate(f);
+    setErrors(e);
+    if (Object.keys(e).length) return;
+
+    const { serviceId, templateId, publicKey } = getEmailJsConfig();
+    if (!serviceId || !templateId || !publicKey) {
+      setState("unconfigured");
+      return;
+    }
+
+    setState("sending");
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: f.name.trim(),
+          from_email: f.email.trim(),
+          reply_to: f.email.trim(),
+          subject: f.subject.trim(),
+          message: f.message.trim(),
+          to_email: profile.email,
+          to_name: profile.name,
+        },
+        { publicKey },
+      );
+      setF(emptyFields);
+      setState("sent");
+    } catch (error) {
+      console.error("EmailJS could not send the contact message", error);
+      setState("error");
+    }
+  };
+
   const input = (k: keyof Fields, label: string, type = "text") => (
     <label className="block">
       <span className="mb-2 block text-sm text-muted-foreground">{label}</span>
@@ -34,6 +78,7 @@ export function ContactSection() {
       {errors[k] && <motion.span initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-1 block text-sm text-destructive">{errors[k]}</motion.span>}
     </label>
   );
+
   return (
     <section id="contact" className="scroll-mt-28 py-20">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
@@ -45,11 +90,13 @@ export function ContactSection() {
           <ul className="mt-8 flex flex-wrap gap-3">{socials.map((s) => <li key={s.name}><a href={s.url} target="_blank" rel="noreferrer" className="btn-glass !px-4 !py-2 text-sm">{s.name}</a></li>)}</ul>
         </Reveal>
         <Reveal delay={0.15} className="min-w-0">
-          <form noValidate onSubmit={submit} className="glass rounded-3xl p-8 shadow-[var(--shadow-glow)]">
+          <form noValidate onSubmit={submit} aria-busy={state === "sending"} className="glass rounded-3xl p-8 shadow-[var(--shadow-glow)]">
             <div className="grid gap-5 sm:grid-cols-2">{input("name", "Full Name")}{input("email", "Email Address", "email")}</div>
             <div className="mt-5 grid gap-5">{input("subject", "Subject")}{input("message", "Message")}</div>
-            <button type="submit" disabled={state === "sending"} className="btn-hero mt-8 w-full justify-center">{state === "sending" ? "Opening your email app…" : "Send Message →"}</button>
-            {state === "sent" && <p role="status" className="mt-4 text-center text-cyan">Your email app should open with the message ready to send.</p>}
+            <button type="submit" disabled={state === "sending"} className="btn-hero mt-8 w-full justify-center">{state === "sending" ? "Sending…" : "Send Message →"}</button>
+            {state === "sent" && <p role="status" className="mt-4 text-center text-cyan">Message sent successfully. Thanks for reaching out!</p>}
+            {state === "error" && <p role="alert" className="mt-4 text-center text-destructive">Your message could not be sent. Please try again or email <a href={`mailto:${profile.email}`} className="underline">{profile.email}</a>.</p>}
+            {state === "unconfigured" && <p role="alert" className="mt-4 text-center text-destructive">Email sending is not configured yet. Please email <a href={`mailto:${profile.email}`} className="underline">{profile.email}</a> directly.</p>}
           </form>
         </Reveal>
       </div>

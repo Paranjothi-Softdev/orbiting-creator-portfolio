@@ -15,6 +15,13 @@ export const profile = {
   resumeUrl: null as string | null,
 };
 
+// Public EmailJS browser configuration. Never put an EmailJS private key here.
+export const emailjsConfig = {
+  serviceId: "service_4hlte3c",
+  templateId: "",
+  publicKey: "",
+};
+
 export const socials: { name: string; url: string; short: string }[] = [
   { name: "GitHub", url: "https://github.com/Paranjothi-Softdev", short: "GH" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/paranjothi-va/", short: "IN" },

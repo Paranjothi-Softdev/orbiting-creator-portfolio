@@ -1,0 +1,77 @@
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import emailjs from "@emailjs/browser";
+import { ContactSection, validate } from "@/components/sections/Contact";
+import { profile } from "@/data/portfolio";
+
+vi.mock("@emailjs/browser", () => ({ default: { send: vi.fn() } }));
+vi.mock("@/components/site/Motion", () => ({
+  Reveal: ({ children, className }: { children: ReactNode; className?: string }) => <div className={className}>{children}</div>,
+}));
+
+const sendMock = vi.mocked(emailjs.send);
+const validFields = { name: "Jane Doe", email: "jane@example.com", subject: "Project enquiry", message: "I would like to discuss a project." };
+
+function fillValidForm() {
+  fireEvent.change(screen.getByLabelText("Full Name"), { target: { value: validFields.name } });
+  fireEvent.change(screen.getByLabelText("Email Address"), { target: { value: validFields.email } });
+  fireEvent.change(screen.getByLabelText("Subject"), { target: { value: validFields.subject } });
+  fireEvent.change(screen.getByLabelText("Message"), { target: { value: validFields.message } });
+}
+
+describe("contact form", () => {
+  beforeEach(() => {
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "service_test");
+    vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "template_test");
+    vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "public_test");
+    sendMock.mockResolvedValue({ status: 200, text: "OK" });
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllEnvs();
+    vi.clearAllMocks();
+  });
+
+  it("rejects invalid contact details", () => {
+    expect(validate({ name: "J", email: "not-an-email", subject: "Hi", message: "Short" })).toEqual({
+      name: "Please enter your name.",
+      email: "Enter a valid email address.",
+      subject: "Add a short subject.",
+      message: "Message should be at least 10 characters.",
+    });
+  });
+
+  it("sends the message through EmailJS with the visitor as the reply address", async () => {
+    render(<ContactSection />);
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+
+    await waitFor(() => expect(sendMock).toHaveBeenCalledWith(
+      "service_test",
+      "template_test",
+      {
+        from_name: validFields.name,
+        from_email: validFields.email,
+        reply_to: validFields.email,
+        subject: validFields.subject,
+        message: validFields.message,
+        to_email: profile.email,
+        to_name: profile.name,
+      },
+      { publicKey: "public_test" },
+    ));
+    expect(await screen.findByText("Message sent successfully. Thanks for reaching out!")).toBeInTheDocument();
+  });
+
+  it("does not call EmailJS when configuration is missing", async () => {
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "");
+    render(<ContactSection />);
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+
+    expect(await screen.findByText(/Email sending is not configured yet/)).toBeInTheDocument();
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+});
