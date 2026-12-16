@@ -88,4 +88,21 @@ describe("contact form", () => {
       { publicKey: "public_test" },
     ));
   });
+
+  it("sends using the complete configured EmailJS settings without environment overrides", async () => {
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", undefined);
+    vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", undefined);
+    vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", undefined);
+    render(<ContactSection />);
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+
+    await waitFor(() => expect(sendMock).toHaveBeenCalledWith(
+      "service_4hlte3c",
+      "template_8hdajb8",
+      expect.objectContaining({ to_email: "paranjothi.career@gmail.com" }),
+      { publicKey: "qhTJbDbuLqTAp1tlk" },
+    ));
+    expect(await screen.findByRole("status")).toHaveTextContent("Message sent successfully");
+  });
 });

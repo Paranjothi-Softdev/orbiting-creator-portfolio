@@ -19,7 +19,7 @@ export const profile = {
 export const emailjsConfig = {
   serviceId: "service_4hlte3c",
   templateId: "template_8hdajb8",
-  publicKey: "",
+  publicKey: "qhTJbDbuLqTAp1tlk",
 };
 
 export const socials: { name: string; url: string; short: string }[] = [
