@@ -15,6 +15,7 @@ import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as ApiPublicJobsWeeklyArticleRouteImport } from './routes/api/public/jobs/weekly-article'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,12 @@ const SkillsRoute = SkillsRouteImport.update({
   path: '/skills',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsWeeklyArticleRoute =
+  ApiPublicJobsWeeklyArticleRouteImport.update({
+    id: '/api/public/jobs/weekly-article',
+    path: '/api/public/jobs/weekly-article',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
+  '/api/public/jobs/weekly-article': typeof ApiPublicJobsWeeklyArticleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +70,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
+  '/api/public/jobs/weekly-article': typeof ApiPublicJobsWeeklyArticleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,12 +80,27 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
+  '/api/public/jobs/weekly-article': typeof ApiPublicJobsWeeklyArticleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/articles' | '/contact' | '/projects' | '/skills'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/articles'
+    | '/contact'
+    | '/projects'
+    | '/skills'
+    | '/api/public/jobs/weekly-article'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/articles' | '/contact' | '/projects' | '/skills'
+  to:
+    | '/'
+    | '/about'
+    | '/articles'
+    | '/contact'
+    | '/projects'
+    | '/skills'
+    | '/api/public/jobs/weekly-article'
   id:
     | '__root__'
     | '/'
@@ -85,6 +109,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/skills'
+    | '/api/public/jobs/weekly-article'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +119,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
   SkillsRoute: typeof SkillsRoute
+  ApiPublicJobsWeeklyArticleRoute: typeof ApiPublicJobsWeeklyArticleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/weekly-article': {
+      id: '/api/public/jobs/weekly-article'
+      path: '/api/public/jobs/weekly-article'
+      fullPath: '/api/public/jobs/weekly-article'
+      preLoaderRoute: typeof ApiPublicJobsWeeklyArticleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -150,6 +183,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
   SkillsRoute: SkillsRoute,
+  ApiPublicJobsWeeklyArticleRoute: ApiPublicJobsWeeklyArticleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

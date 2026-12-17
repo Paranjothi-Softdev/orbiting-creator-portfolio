@@ -30,3 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Mount one shared Sonner toaster in the root layout and trigger contact success notifications only after EmailJS resolves, so all contact views share truthful delivery feedback.
+- Weekly article generation runs only through a managed-authenticated scheduled route, with database leases and atomic completion; this prevents duplicate billing and drafts.
+- Public article reads use publishable-client server functions and shared query options; the same drafts appear on the homepage and Articles page without exposing privileged clients.
+- Pause weekly drafting on failed or ambiguous generation and resume only after owner review; automatic retries can duplicate billed work.
