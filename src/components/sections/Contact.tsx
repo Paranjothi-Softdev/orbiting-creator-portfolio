@@ -1,6 +1,8 @@
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
+import { MessageSentToast } from "@/components/site/MessageSentToast";
 import { Reveal } from "@/components/site/Motion";
 import { emailjsConfig, profile, socials } from "@/data/portfolio";
 
@@ -64,6 +66,7 @@ export function ContactSection() {
       );
       setF(emptyFields);
       setState("sent");
+      toast.custom((id) => <MessageSentToast id={id} />, { duration: 8000, id: "contact-message-sent" });
     } catch (error) {
       console.error("EmailJS could not send the contact message", error);
       setState("error");
@@ -94,7 +97,7 @@ export function ContactSection() {
             <div className="grid gap-5 sm:grid-cols-2">{input("name", "Full Name")}{input("email", "Email Address", "email")}</div>
             <div className="mt-5 grid gap-5">{input("subject", "Subject")}{input("message", "Message")}</div>
             <button type="submit" disabled={state === "sending"} className="btn-hero mt-8 w-full justify-center">{state === "sending" ? "Sending…" : "Send Message →"}</button>
-            {state === "sent" && <p role="status" className="mt-4 text-center text-cyan">Message sent successfully. Thanks for reaching out!</p>}
+            {state === "sent" && <p role="status" className="sr-only">Message sent successfully. Thanks for reaching out!</p>}
             {state === "error" && <p role="alert" className="mt-4 text-center text-destructive">Your message could not be sent. Please try again or email {profile.email}.</p>}
             {state === "unconfigured" && <p role="alert" className="mt-4 text-center text-destructive">Email sending is not configured yet. Please email {profile.email} directly.</p>}
           </form>

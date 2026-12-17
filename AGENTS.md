@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Mount one shared Sonner toaster in the root layout and trigger contact success notifications only after EmailJS resolves, so all contact views share truthful delivery feedback.

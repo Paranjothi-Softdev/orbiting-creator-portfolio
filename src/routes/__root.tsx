@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Toaster } from "@/components/ui/sonner";
 
 import { CursorGlow } from "../components/site/CursorGlow";
 import { Backdrop } from "../components/site/Backdrop";
@@ -135,6 +136,7 @@ function RootComponent() {
       <SocialRail />
       <Outlet />
       <Footer />
+      <Toaster position="bottom-right" offset={24} mobileOffset={16} />
     </QueryClientProvider>
   );
 }

@@ -239,6 +239,28 @@ lovable-badge,
 }
 .profile-link:hover::after, .profile-link:focus-visible::after { transform: scaleX(1); }
 .light .orb { opacity: .18; }
+.message-toast {
+  position: relative; display: flex; align-items: flex-start; gap: 14px;
+  width: 100%; padding: 22px 18px; overflow: hidden; border-radius: 8px;
+  background: var(--popover); border: 1px solid color-mix(in oklab, var(--cyan) 40%, var(--border));
+  box-shadow: var(--shadow-glow); transform-origin: bottom right;
+  animation: message-toast-arrive .75s cubic-bezier(.22, 1, .36, 1) both;
+}
+.message-toast-badge {
+  display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px;
+  border-radius: 12px; color: var(--accent-foreground); background: var(--cyan);
+  box-shadow: 0 5px 0 color-mix(in oklab, var(--cyan) 50%, var(--background)), 0 10px 24px color-mix(in oklab, var(--cyan) 25%, transparent);
+  animation: message-badge-arrive .85s cubic-bezier(.22, 1, .36, 1) both;
+}
+.message-toast-progress { position: absolute; bottom: 0; inset-inline: 0; height: 3px; background: var(--gradient-brand); transform-origin: left; animation: message-toast-progress 8s linear forwards; }
+[data-sonner-toast]:hover .message-toast-progress { animation-play-state: paused; }
+@keyframes message-toast-arrive {
+  from { opacity: 0; transform: perspective(900px) translateY(35px) rotateX(-24deg) rotateY(-12deg) scale(.92); }
+  to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0) rotateY(0) scale(1); }
+}
+@keyframes message-badge-arrive { from { transform: perspective(400px) rotateY(-160deg) scale(.6); } to { transform: perspective(400px) rotateY(0) scale(1); } }
+@keyframes message-toast-progress { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
+  .message-toast, .message-toast-badge, .message-toast-progress { animation: none; }
   .profile-link::after, body { transition: none; }
 }

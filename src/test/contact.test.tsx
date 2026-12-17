@@ -2,10 +2,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import emailjs from "@emailjs/browser";
+import { toast } from "sonner";
 import { ContactSection, validate } from "@/components/sections/Contact";
 import { profile } from "@/data/portfolio";
 
 vi.mock("@emailjs/browser", () => ({ default: { send: vi.fn() } }));
+vi.mock("sonner", () => ({ toast: { custom: vi.fn() } }));
 vi.mock("@/components/site/Motion", () => ({
   Reveal: ({ children, className }: { children: ReactNode; className?: string }) => <div className={className}>{children}</div>,
 }));
@@ -116,5 +118,26 @@ describe("contact form", () => {
 
     expect(submission.defaultPrevented).toBe(true);
     await waitFor(() => expect(sendMock).toHaveBeenCalledTimes(1));
+  });
+
+  it("opens the success toast only after EmailJS accepts the message", async () => {
+    let resolveSend: ((value: { status: number; text: string }) => void) | undefined;
+    sendMock.mockImplementation(() => new Promise((resolve) => { resolveSend = resolve; }));
+    render(<ContactSection />);
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+    expect(toast.custom).not.toHaveBeenCalled();
+    if (!resolveSend) throw new Error("EmailJS send was not started");
+    resolveSend({ status: 200, text: "OK" });
+    await waitFor(() => expect(toast.custom).toHaveBeenCalledTimes(1));
+  });
+
+  it("does not show a success toast when delivery fails", async () => {
+    sendMock.mockRejectedValue({ status: 500, text: "Send failed" });
+    render(<ContactSection />);
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+    await screen.findByRole("alert");
+    expect(toast.custom).not.toHaveBeenCalled();
   });
 });
