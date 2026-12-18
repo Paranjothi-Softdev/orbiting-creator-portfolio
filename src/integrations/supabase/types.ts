@@ -52,6 +52,7 @@ export type Database = {
           created_at: string
           id: string
           intro: string
+          is_public: boolean
           project_title: string
           title: string
           week_key: string
@@ -63,6 +64,7 @@ export type Database = {
           created_at?: string
           id?: string
           intro: string
+          is_public?: boolean
           project_title: string
           title: string
           week_key: string
@@ -73,6 +75,7 @@ export type Database = {
           created_at?: string
           id?: string
           intro?: string
+          is_public?: boolean
           project_title?: string
           title?: string
           week_key?: string

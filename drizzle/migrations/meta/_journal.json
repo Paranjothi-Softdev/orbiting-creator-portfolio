@@ -8,6 +8,13 @@
       "when": 1797485848376,
       "tag": "0000_weekly_article_drafts",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797567982531,
+      "tag": "0001_scope_public_article_access",
+      "breakpoints": true
     }
   ]
 }
