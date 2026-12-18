@@ -9,6 +9,7 @@ export const Route = createFileRoute("/api/public/jobs/weekly-article")({
     const parsed = z.object({ kind: z.literal("weekly") }).strict().safeParse(await request.json().catch(() => null));
     if (!parsed.success) return Response.json({ error: "Invalid job request" }, { status: 400 });
     const { draftWeeklyArticle } = await import("@/lib/article-drafting.server");
-    return Response.json(await draftWeeklyArticle());
+    const result = await draftWeeklyArticle();
+    return Response.json(result, { status: "httpStatus" in result ? result.httpStatus : 200 });
   } } },
 });

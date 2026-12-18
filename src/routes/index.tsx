@@ -11,10 +11,15 @@ import { SkillsSection } from "@/components/sections/Skills";
 import { ProjectsSection } from "@/components/sections/Projects";
 import { ArticlesSection } from "@/components/sections/Articles";
 import { ContactSection } from "@/components/sections/Contact";
+import { articleDraftsQuery } from "@/lib/articles.query";
+import { ArticleLoadError } from "@/components/site/ArticleLoadError";
 
 const HeroScene = lazy(() => import("@/components/site/HeroScene"));
 
 export const Route = createFileRoute("/")({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(articleDraftsQuery); },
+  errorComponent: ArticleLoadError,
+  notFoundComponent: () => <p className="py-36 text-center">Page not found.</p>,
   head: () => ({ meta: [{ title: "Paranjothi — Full Stack Developer & Creative Problem Solver" }, { name: "description", content: "Immersive 3D portfolio of Paranjothi, an MCA student building modern, interactive web experiences with React, Node.js and Python." }, { property: "og:title", content: "Paranjothi — Full Stack Developer & Creative Problem Solver" }, { property: "og:description", content: "Immersive 3D portfolio of Paranjothi, an MCA student building modern, interactive web experiences with React, Node.js and Python." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Home,
 });

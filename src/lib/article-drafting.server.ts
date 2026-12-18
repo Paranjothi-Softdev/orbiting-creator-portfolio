@@ -3,6 +3,8 @@ import { projects, skills } from "@/data/portfolio";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { articleProjectIndex, articleSchema, articleWeek, draftingFailure } from "./article-rules";
 
+class DraftRefusalError extends Error {}
+
 // Exactly one article per invocation; no recursion or inference replay.
 export async function draftWeeklyArticle() {
   const week = articleWeek(new Date());
@@ -32,9 +34,9 @@ export async function draftWeeklyArticle() {
       if (event.type === "response.output_text.delta") text += event.delta;
       if (event.type === "response.refusal.delta" || event.type === "response.refusal.done") refused = true;
       if (event.type === "response.completed") completed = true;
-      if (event.type === "response.failed" || event.type === "response.incomplete" || event.type === "error") failed = true;
+      if (event.type === "response.incomplete") failed = true;
     }
-    if (refused) throw new Error("Draft generation was refused. A new owner action is required.");
+    if (refused) throw new DraftRefusalError("Draft generation was refused. A new owner action is required.");
     if (!completed || failed) throw new Error("Incomplete article stream");
     const draft = articleSchema.parse(JSON.parse(text));
     const { data: id, error: saveError } = await supabaseAdmin.rpc("complete_article_draft_job", {
@@ -44,9 +46,10 @@ export async function draftWeeklyArticle() {
     return { status: "created", id };
   } catch (error) {
     console.error("Weekly drafting failed", error);
-    const reason = draftingFailure(error instanceof GatewayError ? error.httpStatus : undefined);
+    const httpStatus = error instanceof GatewayError ? error.httpStatus : undefined;
+    const reason = error instanceof DraftRefusalError ? error.message : draftingFailure(httpStatus);
     const { error: pauseError } = await supabaseAdmin.from("article_draft_jobs").update({ status: "paused", pause_reason: reason, lease_expires_at: null }).eq("id", "weekly").eq("lease_token", token);
     if (pauseError) console.error("Could not persist drafting pause", pauseError);
-    return { status: "paused", reason };
+    return { status: "paused", reason, httpStatus: httpStatus === 403 ? 403 : 200 };
   }
 }
