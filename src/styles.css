@@ -238,6 +238,16 @@ lovable-badge,
   transition: transform .28s cubic-bezier(.22, 1, .36, 1);
 }
 .profile-link:hover::after, .profile-link:focus-visible::after { transform: scaleX(1); }
+.contact-email-link { position: relative; text-decoration: none; perspective: 500px; }
+.contact-email-link::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -7px; height: 3px; border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--accent) 45%, var(--background)), 0 7px 14px color-mix(in oklab, var(--accent) 65%, transparent);
+  opacity: 0; transform: rotateX(70deg) scaleX(0); transform-origin: left center;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1), opacity .2s;
+}
+.contact-email-link:hover::after, .contact-email-link:focus-visible::after { opacity: 1; transform: rotateX(0deg) scaleX(1); }
+.contact-email-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 3px; }
 .light .orb { opacity: .18; }
 .message-toast {
   position: relative; display: flex; align-items: flex-start; gap: 14px;
@@ -262,5 +272,5 @@ lovable-badge,
 @keyframes message-toast-progress { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
   .message-toast, .message-toast-badge, .message-toast-progress { animation: none; }
-  .profile-link::after, body { transition: none; }
+   .profile-link::after, .contact-email-link::after, body { transition: none; }
 }
