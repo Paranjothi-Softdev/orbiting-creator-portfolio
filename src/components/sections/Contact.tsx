@@ -1,5 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { MessageSentToast } from "@/components/site/MessageSentToast";
@@ -31,6 +32,7 @@ function getEmailJsConfig() {
 }
 
 export function ContactSection() {
+  const [composeOpen, setComposeOpen] = useState(false);
   const [f, setF] = useState<Fields>(emptyFields);
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
   const [state, setState] = useState<SendState>("idle");
@@ -82,24 +84,8 @@ export function ContactSection() {
     </label>
   );
 
-  return (
-    <section id="contact" className="scroll-mt-28 py-20">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <Reveal className="min-w-0">
-          <p className="eyebrow mb-4">Contact</p>
-          <h1 className="text-[clamp(2rem,10vw,3rem)] font-bold md:text-7xl">Let's <span className="text-gradient">Connect</span></h1>
-          <p className="mt-6 text-lg text-muted-foreground">Have an opportunity, an idea, or just want to discuss technology? Feel free to reach out.</p>
-          <a
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Compose an email to ${profile.email} in Gmail (opens in a new tab)`}
-            className="contact-email-link mt-8 inline-block max-w-full break-words font-display text-[clamp(0.9rem,5vw,1.5rem)] text-accent"
-          >{profile.email}</a>
-          <ul className="mt-8 flex flex-wrap gap-3">{socials.map((s) => <li key={s.name}><a href={s.url} target="_blank" rel="noreferrer" className="btn-glass !px-4 !py-2 text-sm">{s.name}</a></li>)}</ul>
-        </Reveal>
-        <Reveal delay={0.15} className="min-w-0">
-          <form noValidate onSubmit={submit} aria-busy={state === "sending"} className="glass rounded-3xl p-8 shadow-[var(--shadow-glow)]">
+  const contactForm = (compact: boolean) => (
+    <form noValidate onSubmit={submit} aria-busy={state === "sending"} className={compact ? "min-w-0" : "glass rounded-3xl p-8 shadow-[var(--shadow-glow)]"}>
             <div className="grid gap-5 sm:grid-cols-2">{input("name", "Full Name")}{input("email", "Email Address", "email")}</div>
             <div className="mt-5 grid gap-5">{input("subject", "Subject")}{input("message", "Message")}</div>
             <button type="submit" disabled={state === "sending"} className="btn-hero mt-8 w-full justify-center">{state === "sending" ? "Sending…" : "Send Message →"}</button>
@@ -107,6 +93,31 @@ export function ContactSection() {
             {state === "error" && <p role="alert" className="mt-4 text-center text-destructive">Your message could not be sent. Please try again or email {profile.email}.</p>}
             {state === "unconfigured" && <p role="alert" className="mt-4 text-center text-destructive">Email sending is not configured yet. Please email {profile.email} directly.</p>}
           </form>
+  );
+
+  return (
+    <section id="contact" className="scroll-mt-28 py-20">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <Reveal className="min-w-0">
+          <p className="eyebrow mb-4">Contact</p>
+          <h1 className="text-[clamp(2rem,10vw,3rem)] font-bold md:text-7xl">Let's <span className="text-gradient">Connect</span></h1>
+          <p className="mt-6 text-lg text-muted-foreground">Have an opportunity, an idea, or just want to discuss technology? Feel free to reach out.</p>
+          <Dialog open={composeOpen} onOpenChange={setComposeOpen}>
+            <DialogTrigger asChild>
+              <button type="button" aria-label={`Write a message to ${profile.email}`} className="contact-email-link mt-8 inline-block max-w-full cursor-pointer break-words text-left font-display text-[clamp(0.9rem,5vw,1.5rem)] text-accent">{profile.email}</button>
+            </DialogTrigger>
+            <DialogContent overlayClassName="z-[70]" className="z-[80] max-h-[90dvh] max-w-[calc(100%-2rem)] overflow-y-auto rounded-2xl border-border bg-popover shadow-[var(--shadow-glow)] sm:max-w-lg">
+              <DialogHeader>
+                <DialogTitle>New message</DialogTitle>
+                <DialogDescription className="break-words">To: {profile.email}<br />Send directly from here—no Gmail sign-in needed.</DialogDescription>
+              </DialogHeader>
+              {contactForm(true)}
+            </DialogContent>
+          </Dialog>
+          <ul className="mt-8 flex flex-wrap gap-3">{socials.map((s) => <li key={s.name}><a href={s.url} target="_blank" rel="noreferrer" className="btn-glass !px-4 !py-2 text-sm">{s.name}</a></li>)}</ul>
+        </Reveal>
+        <Reveal delay={0.15} className="min-w-0">
+          {!composeOpen && contactForm(false)}
         </Reveal>
       </div>
     </section>

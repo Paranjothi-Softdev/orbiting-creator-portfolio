@@ -45,6 +45,23 @@ describe("contact form", () => {
     });
   });
 
+  it("opens an in-page composer and sends to the fixed Gmail recipient", async () => {
+    render(<ContactSection />);
+    fireEvent.click(screen.getByRole("button", { name: "Write a message to paranjothi.career@gmail.com" }));
+    expect(screen.getByRole("dialog", { name: "New message" })).toBeInTheDocument();
+    fillValidForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send Message →" }));
+    await waitFor(() => expect(sendMock).toHaveBeenCalledWith(
+      "service_test", "template_test",
+      expect.objectContaining({ to_email: "paranjothi.career@gmail.com", reply_to: "jane@example.com" }),
+      { publicKey: "public_test" },
+    ));
+    await waitFor(() => expect(toast.custom).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send Message →" })).toBeInTheDocument();
+  });
+
   it("sends the message through EmailJS with the visitor as the reply address", async () => {
     render(<ContactSection />);
     fillValidForm();
