@@ -248,6 +248,29 @@ lovable-badge,
 }
 .contact-email-link:hover::after, .contact-email-link:focus-visible::after { opacity: 1; transform: rotateX(0deg) scaleX(1); }
 .contact-email-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 3px; }
+.gmail-compose {
+  --background: oklch(1 0 0); --foreground: oklch(.3 .01 260);
+  --muted-foreground: oklch(.48 .01 260); --border: oklch(.9 .005 260);
+  --destructive: oklch(.5 .2 25); --ring: oklch(.52 .2 260);
+  --compose-blue: oklch(.52 .2 260); --compose-header: oklch(.95 .016 260);
+  color: var(--foreground); background: var(--background); font-family: Arial, sans-serif;
+  box-shadow: 0 12px 50px oklch(0 0 0 / .3);
+}
+.compose-header { padding: 18px 20px; background: var(--compose-header); text-align: left; }
+.compose-header h2 { font-family: Arial, sans-serif; font-size: 15px; letter-spacing: normal; font-weight: 600; }
+.compose-recipient, .compose-row { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding: 10px 0; }
+.compose-label { font-size: 13px; color: var(--muted-foreground); flex-shrink: 0; }
+.compose-recipient-chip { border: 1px solid var(--border); border-radius: 16px; padding: 4px 10px; font-size: 12px; overflow-wrap: anywhere; }
+.compose-input { min-width: 0; flex: 1; width: 100%; border: 0; background: transparent; color: var(--foreground); font: 14px Arial, sans-serif; padding: 4px 0; outline: none; }
+.compose-input:focus-visible { box-shadow: 0 2px 0 var(--compose-blue); }
+.compose-input[aria-invalid=true] { box-shadow: 0 2px 0 var(--destructive); }
+.compose-body { border-bottom: 0; padding-top: 18px; }
+.compose-body textarea { resize: vertical; min-height: 150px; line-height: 1.6; }
+.compose-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.compose-send { background: var(--compose-blue); color: oklch(1 0 0); border-radius: 24px; padding: 11px 22px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.compose-send:hover { box-shadow: 0 2px 8px oklch(.52 .2 260 / .3); }
+.compose-send:focus-visible { outline: 2px solid var(--compose-blue); outline-offset: 3px; }
+.compose-send:disabled { opacity: .6; cursor: wait; }
 .light .orb { opacity: .18; }
 .message-toast {
   position: relative; display: flex; align-items: flex-start; gap: 14px;
